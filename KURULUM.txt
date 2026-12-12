@@ -1,0 +1,25 @@
+WinTools NEXUS 0.3.0
+
+KURULUM
+1) Python 3.10 veya üzerini kurun. Kurulumda "Add Python to PATH" seçeneğini işaretleyin.
+2) Bu klasörde terminal açın ve çalıştırın:
+   py -m pip install -r requirements.txt
+3) Uygulamayı başlatın:
+   py main.py
+
+YENİ ÖZELLİKLER
+- Pencere küçültülünce sistem tepsisine (yanındaki ^ simgelerinin olduğu alana) iner.
+- Pencereyi kapatma düğmesi uygulamayı kapatmaz, tepsiye küçültür.
+- Tepsi menüsünden uygulamayı açabilir, mini paneli gösterebilir/gizleyebilir veya tamamen çıkabilirsiniz.
+- Ekranda sürüklenebilir, daima üstte kalan mini sistem paneli.
+- Mini panel ayarlarından CPU/GPU/RAM ve CPU/GPU sıcaklık satırlarını ayrı ayrı açıp kapatabilirsiniz.
+- Panel konumu (sağ/sol üst/alt) ve opaklığı ayarlanabilir.
+- CPU/RAM verileri psutil ile alınır. NVIDIA GPU kullanımı ve sıcaklığı nvidia-smi varsa okunur.
+- CPU/GPU sıcaklığı LibreHardwareMonitor veya OpenHardwareMonitor sensörleri WMI üzerinden erişilebiliyorsa gösterilir.
+
+SENSÖR NOTU
+Sıcaklık için LibreHardwareMonitor (veya OpenHardwareMonitor) arka planda çalışmalı ve WMI erişimi açık olmalıdır. Sensör bulunamazsa uydurma değer gösterilmez; "Sensör yok" yazar. NVIDIA GPU metrikleri için NVIDIA sürücüsü ve nvidia-smi gerekir. Bazı dizüstü bilgisayarlarda Intel iGPU sıcaklığı erişilebilir olmayabilir.
+
+NOTLAR
+- RAM/Standby List temizliği yönetici yetkisi gerektirebilir; temizleme öncesi onay verin.
+- Sistem tepsisi için pystray ve Pillow paketleri requirements.txt ile kurulur.
